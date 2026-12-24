@@ -69,7 +69,7 @@ function announce(message,done){
  let finished=false;let watchdog;
  function finish(){if(finished||token!==speechToken)return;finished=true;clearTimeout(watchdog);audio.volume=Number(volume.value);done()}
  u.onend=finish;u.onerror=finish;
- watchdog=setTimeout(()=>{if(token===speechToken){speechSynthesis.cancel();finish()}},12000);
+ watchdog=setTimeout(()=>{if(token===speechToken){finish();speechSynthesis.cancel()}},30000);
  try{speechSynthesis.speak(u)}catch(e){finish()}
 }
 function playMusic(){return audio.play().then(()=>{music.textContent='Ⅱ Pause Feliz Navidad';status.textContent='Christmas music is playing.'}).catch(()=>{status.textContent='Press Play Feliz Navidad to start the music.'})}
@@ -81,11 +81,12 @@ form.addEventListener('submit',e=>{
 });
 music.addEventListener('click',async()=>{if(!audio.paused){audio.pause();music.textContent='♫ Play Feliz Navidad';status.textContent='Music paused.';return}await playMusic()});
 const yearPanel=document.getElementById('yearPanel'),yearStart=document.getElementById('yearStart'),monthName=document.getElementById('monthName'),monthMessage=document.getElementById('monthMessage'),yearProgress=document.getElementById('yearProgress'),nextMonth=document.getElementById('nextMonth'),pauseYear=document.getElementById('pauseYear');
-function scheduleMonth(){clearTimeout(yearTimer);if(!yearPaused&&monthIndex<12)yearTimer=setTimeout(showNext,6500)}
+function scheduleMonth(){clearTimeout(yearTimer);if(!yearPaused&&monthIndex<12)yearTimer=setTimeout(showNext,3500)}
 function showNext(){
  clearTimeout(yearTimer);monthIndex++;
- if(monthIndex>=12){monthIndex=12;yearProgress.textContent='The 2027 journey';monthName.textContent='✨ Blessed 2027 ✨';monthMessage.textContent='May God bless you and your loved ones throughout the year. With love, Ricky ❤️';nextMonth.textContent='Replay 2027';pauseYear.classList.add('hidden');return}
- yearProgress.textContent='Month '+(monthIndex+1)+' of 12 · 2027';monthName.textContent=months[monthIndex][0];monthMessage.textContent=months[monthIndex][1];nextMonth.textContent=monthIndex===11?'Finish journey ✨':'Next month ✨';scheduleMonth();
+ if(monthIndex>=12){monthIndex=12;yearProgress.textContent='The 2027 journey';monthName.textContent='✨ Blessed 2027 ✨';monthMessage.textContent='May God bless you and your loved ones throughout the year. With love, Ricky ❤️';nextMonth.textContent='Replay 2027';pauseYear.classList.add('hidden');announce('Blessed twenty twenty seven! May God bless you and your loved ones throughout the year. With love, Ricky.',()=>{});return}
+ yearProgress.textContent='Month '+(monthIndex+1)+' of 12 · 2027';monthName.textContent=months[monthIndex][0];monthMessage.textContent=months[monthIndex][1];nextMonth.textContent=monthIndex===11?'Finish journey ✨':'Next month ✨';
+ announce(months[monthIndex][0]+'. '+months[monthIndex][1],()=>{if(!yearPaused)scheduleMonth()});
 }
 function beginYear(){
  clearTimeout(yearTimer);yearActive=true;monthIndex=-1;yearPaused=false;pauseYear.textContent='Pause journey';pauseYear.classList.remove('hidden');yearPanel.classList.remove('hidden');yearStart.textContent='↻ Restart 2027 journey';
@@ -96,6 +97,6 @@ function beginYear(){
 }
 yearStart.addEventListener('click',beginYear);
 nextMonth.addEventListener('click',()=>{if(monthIndex>=12){beginYear();return}showNext()});
-pauseYear.addEventListener('click',()=>{yearPaused=!yearPaused;pauseYear.textContent=yearPaused?'Resume journey':'Pause journey';if(yearPaused)clearTimeout(yearTimer);else scheduleMonth()});
+pauseYear.addEventListener('click',()=>{yearPaused=!yearPaused;pauseYear.textContent=yearPaused?'Resume journey':'Pause journey';if(yearPaused){clearTimeout(yearTimer);speechToken++;if('speechSynthesis' in window)speechSynthesis.cancel();audio.volume=Number(volume.value)}else if(monthIndex>=0&&monthIndex<12){announce(months[monthIndex][0]+'. '+months[monthIndex][1],()=>{if(!yearPaused)scheduleMonth()})}else scheduleMonth()});
 document.getElementById('share').addEventListener('click',async()=>{let d={title:"Ricky's Christmas Experience",text:'Merry Christmas! Open this greeting from Ricky and enter your name:',url:location.href};try{if(navigator.share)await navigator.share(d);else if(navigator.clipboard&&isSecureContext){await navigator.clipboard.writeText(location.href);status.textContent='Link copied. Share it with your loved ones!'}else status.textContent='Copy this website address from your browser to share it.'}catch(e){if(e.name!=='AbortError')status.textContent='Copy the website address to share it.'}});
 </script></body></html>
