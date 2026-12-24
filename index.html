@@ -30,15 +30,72 @@ button:hover{transform:translateY(-3px) scale(1.025);filter:brightness(1.18)}
 .volume-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;font: .85rem Arial;color:#ffe9bb}.volume-row input{width:min(180px,45vw);padding:0;accent-color:#ffd45c}
 @media(max-width:600px){main{padding-top:15px}.cover{border-radius:14px}.panel{border-radius:16px}.panel p{line-height:1.7}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+.year-panel{margin-top:24px;padding:24px;border:1px solid #ffd45c;border-radius:18px;background:linear-gradient(135deg,#41204c,#07583e);box-shadow:0 0 25px #ffc34d55}.month-name{font-size:clamp(2rem,7vw,3.6rem);color:#ffe58b;text-shadow:0 0 18px #ffad39}.month-message{font-size:1.2rem}.year-panel button{margin-top:12px}
 </style></head><body><div class="snow" id="snow" aria-hidden="true"></div><main><header><div class="eyebrow">A special Christmas gift</div><h1 class="title">Merry Christmas</h1><div class="sub">A Christmas experience from Ricky</div></header>
 <section class="cover"><img src="assets/christmas-cover.svg" alt="Luxury Christmas scene with a nativity, Bethlehem star, Christmas tree and festive decorations"></section>
 <section class="panel" id="welcome"><h2>Your Christmas surprise awaits</h2><p>Enter your name to receive a personal Christmas wish and blessing.</p><form id="form"><label for="visitorName">What is your name?</label><input id="visitorName" maxlength="60" autocomplete="given-name" placeholder="Enter your name" required><div class="actions"><button class="gold" type="submit">OPEN MY CHRISTMAS WISH ✨</button></div></form><div class="note">Music starts when you open your Christmas wish. You can pause it anytime.</div></section>
-<section class="panel greeting hidden" id="greeting" aria-live="polite"><div class="eyebrow">With love and warm wishes</div><h2 class="name" id="personalTitle"></h2><div><p>To you and your loved ones,</p><p>May this beautiful Christmas season fill your heart with love, your home with peace, and your life with endless happiness.</p><p>May God bless you, protect you, guide your steps, and grant you strength, wisdom and countless reasons to smile.</p><p>As we celebrate the birth of Jesus Christ, may we remember that the greatest gift of Christmas is God's love for humanity.</p><p>May your dreams find direction, your prayers find answers, and your New Year be filled with hope, beautiful moments and abundant blessings.</p><p><strong>Merry Christmas and a blessed New Year!</strong></p></div><div class="verse"><h3>✦ The Good News of Christmas ✦</h3><blockquote>“Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people. For unto you is born this day in the city of David a Saviour, which is Christ the Lord.”</blockquote><strong>Luke 2:10–11 (KJV)</strong></div><div class="signature">With love and warm wishes,<br><strong>Ricky ❤️</strong></div><div class="actions"><button id="music">♫ Play Feliz Navidad</button><button class="gold" id="share">SHARE CHRISTMAS LOVE</button></div><div class="volume-row">♫ Volume <input id="volume" type="range" min="0" max="1" step="0.05" value="0.65" aria-label="Music volume"></div><div class="toast" id="status" role="status"></div></section><footer>Made with love by Ricky · Merry Christmas 2026</footer></main>
+<section class="panel greeting hidden" id="greeting" aria-live="polite"><div class="eyebrow">With love and warm wishes</div><h2 class="name" id="personalTitle"></h2><div><p>To you and your loved ones,</p><p>May this beautiful Christmas season fill your heart with love, your home with peace, and your life with endless happiness.</p><p>May God bless you, protect you, guide your steps, and grant you strength, wisdom and countless reasons to smile.</p><p>As we celebrate the birth of Jesus Christ, may we remember that the greatest gift of Christmas is God's love for humanity.</p><p>May your dreams find direction, your prayers find answers, and your New Year be filled with hope, beautiful moments and abundant blessings.</p><p><strong>Merry Christmas and a blessed New Year!</strong></p></div><div class="verse"><h3>✦ The Good News of Christmas ✦</h3><blockquote>“Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people. For unto you is born this day in the city of David a Saviour, which is Christ the Lord.”</blockquote><strong>Luke 2:10–11 (KJV)</strong></div><div class="signature">With love and warm wishes,<br><strong>Ricky ❤️</strong></div><div class="actions"><button id="music">♫ Play Feliz Navidad</button><button class="gold" id="share">SHARE CHRISTMAS LOVE</button></div><div class="volume-row">♫ Volume <input id="volume" type="range" min="0" max="1" step="0.05" value="0.65" aria-label="Music volume"></div><div class="toast" id="status" role="status"></div><div class="actions"><button class="gold" id="yearStart">✨ BEGIN THE 2027 JOURNEY</button></div><section id="yearPanel" class="year-panel hidden" aria-live="polite"><div class="eyebrow" id="yearProgress"></div><h2 id="monthName" class="month-name"></h2><p id="monthMessage" class="month-message"></p><div class="actions"><button id="nextMonth">Next ✨</button><button id="pauseYear">Pause journey</button></div></section></section><footer>Made with love by Ricky · Merry Christmas 2026</footer></main>
 <audio id="audio" preload="none" loop><source src="assets/WhatsApp%20Audio%202026-12-24%20at%2011.47.16.mp4" type="audio/mp4"></audio>
 <script>
 for(let i=0;i<34;i++){let f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'✧';f.style.left=Math.random()*100+'%';f.style.animationDuration=8+Math.random()*12+'s';f.style.animationDelay=-Math.random()*18+'s';f.style.fontSize=9+Math.random()*13+'px';document.getElementById('snow').append(f)}
 const form=document.getElementById('form'),input=document.getElementById('visitorName'),welcome=document.getElementById('welcome'),greeting=document.getElementById('greeting'),audio=document.getElementById('audio'),music=document.getElementById('music'),status=document.getElementById('status'),volume=document.getElementById('volume'); audio.volume=Number(volume.value); volume.addEventListener('input',()=>audio.volume=Number(volume.value));
-form.addEventListener('submit',e=>{e.preventDefault();let name=input.value.trim().replace(/\s+/g,' ');if(!name){input.focus();return}document.getElementById('personalTitle').textContent='MERRY CHRISTMAS, '+name.toLocaleUpperCase()+'! ❤️🎄';welcome.classList.add('hidden');greeting.classList.remove('hidden');greeting.scrollIntoView({behavior:'smooth',block:'center'}); audio.play().then(()=>{music.textContent='Ⅱ Pause Feliz Navidad';status.textContent='Christmas music is playing.'}).catch(()=>{status.textContent='Press Play Feliz Navidad to start the music.'})});
-music.addEventListener('click',async()=>{if(!audio.paused){audio.pause();music.textContent='♫ Play Feliz Navidad';status.textContent='Music paused.';return}try{await audio.play();music.textContent='Ⅱ Pause Feliz Navidad';status.textContent='Enjoy the Christmas music!'}catch(e){status.textContent='Music could not play. Please try again or use a browser that supports this audio format.'}});
+let chosenVoice=null, speechToken=0, yearTimer=null, monthIndex=-1, yearPaused=false, yearActive=false;
+const months=[
+['January','May this new beginning bring fresh hope, clear direction and courage to pursue your dreams.'],
+['February','May love surround you, strengthen your relationships and fill your heart with kindness.'],
+['March','May God grant you wisdom, strength and progress in every good work.'],
+['April','May new opportunities blossom and your faith grow stronger each day.'],
+['May','May your efforts bear fruit and your home be filled with peace.'],
+['June','May you find renewed strength, good health and reasons to give thanks.'],
+['July','May courage carry you through challenges and joy brighten your days.'],
+['August','May your plans receive clarity and your hard work bring meaningful progress.'],
+['September','May you grow in knowledge, discipline and wisdom for the road ahead.'],
+['October','May gratitude fill your heart and kindness flow through your life.'],
+['November','May you celebrate how far you have come and share your blessings with others.'],
+['December','May you finish the year in peace, surrounded by love and thankful for every blessing.']
+];
+function selectVoice(){
+ if(!('speechSynthesis' in window))return;
+ const voices=speechSynthesis.getVoices();
+ if(!chosenVoice && voices.length)chosenVoice=voices.find(v=>v.lang==='en-GB')||voices.find(v=>v.lang.startsWith('en'))||null;
+}
+if('speechSynthesis' in window){selectVoice();speechSynthesis.addEventListener('voiceschanged',selectVoice)}
+function announce(message,done){
+ const token=++speechToken, target=Number(volume.value);
+ if(!('speechSynthesis' in window)){done();return}
+ speechSynthesis.cancel();selectVoice();
+ audio.volume=target*0.18;
+ const u=new SpeechSynthesisUtterance(message);u.lang='en-GB';if(chosenVoice)u.voice=chosenVoice;u.rate=0.9;u.pitch=1;
+ let finished=false;let watchdog;
+ function finish(){if(finished||token!==speechToken)return;finished=true;clearTimeout(watchdog);audio.volume=Number(volume.value);done()}
+ u.onend=finish;u.onerror=finish;
+ watchdog=setTimeout(()=>{if(token===speechToken){speechSynthesis.cancel();finish()}},12000);
+ try{speechSynthesis.speak(u)}catch(e){finish()}
+}
+function playMusic(){return audio.play().then(()=>{music.textContent='Ⅱ Pause Feliz Navidad';status.textContent='Christmas music is playing.'}).catch(()=>{status.textContent='Press Play Feliz Navidad to start the music.'})}
+form.addEventListener('submit',e=>{
+ e.preventDefault();let name=input.value.trim().replace(/\s+/g,' ');if(!name){input.focus();return}
+ document.getElementById('personalTitle').textContent='MERRY CHRISTMAS, '+name.toLocaleUpperCase()+'! ❤️🎄';
+ welcome.classList.add('hidden');greeting.classList.remove('hidden');greeting.scrollIntoView({behavior:'smooth',block:'center'});
+ audio.volume=Number(volume.value)*0.18;playMusic();announce('Ricky wishes you a Merry Christmas!',()=>{});
+});
+music.addEventListener('click',async()=>{if(!audio.paused){audio.pause();music.textContent='♫ Play Feliz Navidad';status.textContent='Music paused.';return}await playMusic()});
+const yearPanel=document.getElementById('yearPanel'),yearStart=document.getElementById('yearStart'),monthName=document.getElementById('monthName'),monthMessage=document.getElementById('monthMessage'),yearProgress=document.getElementById('yearProgress'),nextMonth=document.getElementById('nextMonth'),pauseYear=document.getElementById('pauseYear');
+function scheduleMonth(){clearTimeout(yearTimer);if(!yearPaused&&monthIndex<12)yearTimer=setTimeout(showNext,6500)}
+function showNext(){
+ clearTimeout(yearTimer);monthIndex++;
+ if(monthIndex>=12){monthIndex=12;yearProgress.textContent='The 2027 journey';monthName.textContent='✨ Blessed 2027 ✨';monthMessage.textContent='May God bless you and your loved ones throughout the year. With love, Ricky ❤️';nextMonth.textContent='Replay 2027';pauseYear.classList.add('hidden');return}
+ yearProgress.textContent='Month '+(monthIndex+1)+' of 12 · 2027';monthName.textContent=months[monthIndex][0];monthMessage.textContent=months[monthIndex][1];nextMonth.textContent=monthIndex===11?'Finish journey ✨':'Next month ✨';scheduleMonth();
+}
+function beginYear(){
+ clearTimeout(yearTimer);yearActive=true;monthIndex=-1;yearPaused=false;pauseYear.textContent='Pause journey';pauseYear.classList.remove('hidden');yearPanel.classList.remove('hidden');yearStart.textContent='↻ Restart 2027 journey';
+ yearProgress.textContent='A new beginning';monthName.textContent='🎆 Happy New Year 2027!';monthMessage.textContent='A year of hope, faith and blessings awaits you.';nextMonth.textContent='Start January';
+ yearPanel.scrollIntoView({behavior:'smooth',block:'center'});
+ if(audio.paused)playMusic();
+ announce('Ricky wishes you a happy and prosperous New Year!',()=>{if(yearActive&&monthIndex===-1){showNext()}});
+}
+yearStart.addEventListener('click',beginYear);
+nextMonth.addEventListener('click',()=>{if(monthIndex>=12){beginYear();return}showNext()});
+pauseYear.addEventListener('click',()=>{yearPaused=!yearPaused;pauseYear.textContent=yearPaused?'Resume journey':'Pause journey';if(yearPaused)clearTimeout(yearTimer);else scheduleMonth()});
 document.getElementById('share').addEventListener('click',async()=>{let d={title:"Ricky's Christmas Experience",text:'Merry Christmas! Open this greeting from Ricky and enter your name:',url:location.href};try{if(navigator.share)await navigator.share(d);else if(navigator.clipboard&&isSecureContext){await navigator.clipboard.writeText(location.href);status.textContent='Link copied. Share it with your loved ones!'}else status.textContent='Copy this website address from your browser to share it.'}catch(e){if(e.name!=='AbortError')status.textContent='Copy the website address to share it.'}});
 </script></body></html>
